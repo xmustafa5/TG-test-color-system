@@ -16,9 +16,15 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [activeSection, setActiveSection] = useState("overview");
 
-  const toggleTheme = () => {
-    updateTheme(theme === "dark" ? "light" : "dark");
-  };
+  const themeOptions: Array<{
+    value: "dark" | "light" | "default";
+    label: string;
+    icon: string;
+  }> = [
+    { value: "dark", label: "Dark", icon: "ri-moon-fill" },
+    { value: "light", label: "Light", icon: "ri-sun-fill" },
+    { value: "default", label: "System", icon: "ri-computer-fill" },
+  ];
 
   return (
     <Layout>
@@ -104,12 +110,22 @@ export default function Home() {
         ]}
         footerChildren={
           <>
-            <SideBarFooterItem onClick={toggleTheme}>
-              <i
-                className={`${theme === "dark" ? "ri-sun-line" : "ri-moon-line"} mr-2`}
-              ></i>
-              {theme === "dark" ? "Light Mode" : "Dark Mode"}
-            </SideBarFooterItem>
+            <div className="flex gap-1 w-full">
+              {themeOptions.map((opt) => (
+                <button
+                  key={opt.value}
+                  onClick={() => updateTheme(opt.value)}
+                  className={`flex-1 flex items-center justify-center gap-1 h-[32px] rounded-[4px] typography-labels-large-medium transition-all duration-200 cursor-pointer ${
+                    theme === opt.value
+                      ? "bg-background-system-action-primary-hover border border-border-system-action-primary-hover text-content-system-global-primary"
+                      : "bg-transparent border border-transparent text-content-system-global-secondary hover:bg-background-system-action-secondary-hover hover:text-content-system-global-primary"
+                  }`}
+                >
+                  <i className={opt.icon}></i>
+                  {opt.label}
+                </button>
+              ))}
+            </div>
 
             <SideBarFooterItem>
               <i className="ri-settings-3-line mr-2"></i>
