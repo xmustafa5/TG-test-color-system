@@ -9,3 +9,35 @@
 body {
   font-family: "SF Pro", system-ui, -apple-system, sans-serif;
 }
+
+/*
+  Re-declare Tailwind's --color-* variables on [data-theme] elements
+  so that nested data-theme containers re-resolve the var() references
+  at their own scope instead of inheriting the resolved :root values.
+*/
+[data-theme] {
+  --color-background-system-body-base: var(--background-system-body-base);
+  --color-background-system-body-primary: var(--background-system-body-primary);
+  --color-background-system-body-secondary: var(--background-system-body-secondary);
+  --color-background-system-body-tertiary: var(--background-system-body-tertiary);
+  --color-background-system-state-negative: var(--background-system-state-negative);
+  --color-background-system-action-primary-hover: var(--background-system-action-primary-hover);
+  --color-background-system-action-primary-selected: var(--background-system-action-primary-selected);
+  --color-background-system-action-secondary-hover: var(--background-system-action-secondary-hover);
+  --color-border-system-global-primary: var(--border-system-global-primary);
+  --color-border-system-action-primary-hover: var(--border-system-action-primary-hover);
+  --color-border-system-action-field-hover-selected: var(--border-system-action-field-hover-selected);
+  --color-content-system-global-primary: var(--content-system-global-primary);
+  --color-content-system-global-secondary: var(--content-system-global-secondary);
+  --color-content-system-global-disabled: var(--content-system-global-disabled);
+  --color-content-system-action-primary-hover: var(--content-system-action-primary-hover);
+  --color-background-presentation-body-primary: var(--background-presentation-body-primary);
+  --color-background-presentation-form-base: var(--background-presentation-form-base);
+  --color-background-presentation-action-primary: var(--background-presentation-action-primary);
+  --color-background-presentation-state-success-primary: var(--background-presentation-state-success-primary);
+  --color-background-presentation-table-row-hover: var(--background-presentation-table-row-hover);
+  --color-border-presentation-global-primary: var(--border-presentation-global-primary);
+  --color-content-presentation-global-primary: var(--content-presentation-global-primary);
+  --color-content-presentation-global-secondary: var(--content-presentation-global-secondary);
+  --color-content-presentation-state-success: var(--content-presentation-state-success);
+}

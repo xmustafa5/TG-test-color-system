@@ -21,10 +21,12 @@ export default function Home() {
     label: string;
     icon: string;
   }> = [
-    { value: "dark", label: "Dark", icon: "ri-moon-fill" },
-    { value: "light", label: "Light", icon: "ri-sun-fill" },
-    { value: "default", label: "System", icon: "ri-computer-fill" },
-  ];
+      { value: "dark", label: "Dark", icon: "ri-moon-fill" },
+      { value: "light", label: "Light", icon: "ri-sun-fill" },
+      { value: "default", label: "System", icon: "ri-computer-fill" },
+    ];
+
+  const pageTheme = theme === "default" ? "light" : theme;
 
   return (
     <Layout>
@@ -115,11 +117,10 @@ export default function Home() {
                 <button
                   key={opt.value}
                   onClick={() => updateTheme(opt.value)}
-                  className={`flex-1 flex items-center justify-center gap-1 h-[32px] rounded-[4px] typography-labels-large-medium transition-all duration-200 cursor-pointer ${
-                    theme === opt.value
-                      ? "bg-background-system-action-primary-hover border border-border-system-action-primary-hover text-content-system-global-primary"
-                      : "bg-transparent border border-transparent text-content-system-global-secondary hover:bg-background-system-action-secondary-hover hover:text-content-system-global-primary"
-                  }`}
+                  className={`flex-1 flex items-center justify-center gap-1 h-[32px] rounded-[4px] typography-labels-large-medium transition-all duration-200 cursor-pointer ${theme === opt.value
+                    ? "bg-background-system-action-primary-hover border border-border-system-action-primary-hover text-content-system-global-primary"
+                    : "bg-transparent border border-transparent text-content-system-global-secondary hover:bg-background-system-action-secondary-hover hover:text-content-system-global-primary"
+                    }`}
                 >
                   <i className={opt.icon}></i>
                   {opt.label}
@@ -135,13 +136,13 @@ export default function Home() {
         }
       />
 
-      <Body>
-        <div className="relative z-20 flex-1 flex flex-col bg-background-presentation-body-primary rounded-lg overflow-auto">
-          <header className="p-6 border-b border-border-presentation-global-primary">
-            <h1 className="typography-display-small-bold text-content-presentation-global-primary">
+      <Body data-theme={pageTheme}>
+        <div className="relative z-20 flex-1 flex flex-col bg-background-system-body-base rounded-lg overflow-auto h-full">
+          <header className="p-6 border-b border-border-system-global-primary">
+            <h1 className="typography-display-small-bold text-content-system-global-primary">
               {activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}
             </h1>
-            <p className="typography-body-medium-regular text-content-presentation-global-secondary mt-1">
+            <p className="typography-body-medium-regular text-content-system-global-secondary mt-1">
               Welcome to your {activeSection} dashboard
             </p>
           </header>
@@ -151,28 +152,28 @@ export default function Home() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="p-5 rounded-lg bg-background-presentation-form-base border border-border-presentation-global-primary"
+                  className="p-5 rounded-lg bg-background-system-body-base border border-border-system-global-primary"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="typography-labels-large-semibold text-content-presentation-global-secondary">
+                    <span className="typography-labels-large-semibold text-content-system-global-secondary">
                       Card {i}
                     </span>
-                    <span className="typography-labels-medium-medium text-content-presentation-state-success bg-background-presentation-state-success-primary px-2 py-0.5 rounded">
+                    <span className="typography-labels-medium-medium text-content-system-global-primary bg-background-system-state-negative px-2 py-0.5 rounded">
                       Active
                     </span>
                   </div>
-                  <p className="typography-display-medium-bold text-content-presentation-global-primary">
+                  <p className="typography-display-medium-bold text-content-system-global-primary">
                     {(i * 1234).toLocaleString()}
                   </p>
-                  <p className="typography-body-small-regular text-content-presentation-global-secondary mt-1">
+                  <p className="typography-body-small-regular text-content-system-global-secondary mt-1">
                     +{i * 12}% from last month
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 p-5 rounded-lg bg-background-presentation-form-base border border-border-presentation-global-primary">
-              <h2 className="typography-headers-large-semibold text-content-presentation-global-primary mb-4">
+            <div className="mt-6 p-5 rounded-lg bg-background-system-body-base border border-border-system-global-primary">
+              <h2 className="typography-headers-large-semibold text-content-system-global-primary mb-4">
                 Recent Activity
               </h2>
               <div className="space-y-3">
@@ -180,13 +181,13 @@ export default function Home() {
                   (item, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-3 p-3 rounded-md hover:bg-background-presentation-table-row-hover transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-md hover:bg-background-system-action-secondary-hover transition-colors"
                     >
-                      <div className="w-2 h-2 rounded-full bg-background-presentation-action-primary"></div>
-                      <span className="typography-body-medium-regular text-content-presentation-global-primary">
+                      <div className="w-2 h-2 rounded-full bg-background-system-action-primary-hover"></div>
+                      <span className="typography-body-medium-regular text-content-system-global-primary">
                         {item}
                       </span>
-                      <span className="ml-auto typography-body-small-regular text-content-presentation-global-secondary">
+                      <span className="ml-auto typography-body-small-regular text-content-system-global-secondary">
                         {i + 1}h ago
                       </span>
                     </div>
